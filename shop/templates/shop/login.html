@@ -1,0 +1,14 @@
+{% extends "shop/base.html" %}
+{% block title %}შესვლა — GSPrint{% endblock %}
+{% block search %}<span class="ml-auto"></span>{% endblock %}
+{% block content %}
+<form method="post" class="mx-auto mt-8 max-w-sm space-y-4 rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+  {% csrf_token %}
+  <h1 class="text-2xl font-extrabold">მართვის პანელი</h1>
+  {% for e in form.non_field_errors %}<p class="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-800">{{ e }}</p>{% endfor %}
+  <input name="username" autocomplete="username" autofocus placeholder="მომხმარებელი" class="w-full rounded-xl border border-slate-300 px-4 py-3">
+  <input name="password" type="password" autocomplete="current-password" placeholder="პაროლი" class="w-full rounded-xl border border-slate-300 px-4 py-3">
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="w-full rounded-xl bg-layer py-3 font-bold text-white">შესვლა</button>
+</form>
+{% endblock %}

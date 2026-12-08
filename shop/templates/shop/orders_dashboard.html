@@ -1,0 +1,59 @@
+{% extends "shop/base.html" %}
+{% block title %}მართვის პანელი — GSPrint{% endblock %}
+{% block search %}<span class="ml-auto"></span>{% endblock %}
+
+{% block content %}
+<div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-extrabold">მართვის პანელი</h1>
+  <div class="flex gap-2">
+    <a href="{% url 'shop:upload' %}" class="rounded-xl bg-layer px-4 py-2.5 font-bold text-white">+ ახალი მოდელი</a>
+    <form method="post" action="{% url 'shop:logout' %}">{% csrf_token %}<button class="rounded-xl bg-slate-200 px-4 py-2.5 font-medium">გასვლა</button></form>
+  </div>
+</div>
+
+<div class="mb-5 flex gap-2" role="tablist">
+  <a href="?tab=orders" class="rounded-full px-4 py-2 font-medium {% if tab != 'models' %}bg-ink text-white{% else %}bg-white ring-1 ring-slate-200{% endif %}">
+    შეკვეთები {% if new_count %}<span class="ml-1 rounded-full bg-layer px-2 text-xs text-white">{{ new_count }}</span>{% endif %}</a>
+  <a href="?tab=models" class="rounded-full px-4 py-2 font-medium {% if tab == 'models' %}bg-ink text-white{% else %}bg-white ring-1 ring-slate-200{% endif %}">მოდელები ({{ products|length }})</a>
+</div>
+
+{% if tab != 'models' %}
+  <div class="space-y-3">
+    {% for o in orders %}
+    <article class="rounded-2xl bg-white p-4 ring-1 ring-slate-200 {% if o.is_completed %}opacity-60{% endif %}">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="font-bold">{{ o.product_title|default:"—" }}{% if o.color %} <span class="font-normal text-slate-500">· {{ o.color }}</span>{% endif %}</p>
+          <p class="mt-1">{{ o.name }} · <a class="font-medium text-layer underline" href="tel:{{ o.phone }}">{{ o.phone }}</a></p>
+          {% if o.comment %}<p class="mt-1 text-sm text-slate-600">{{ o.comment }}</p>{% endif %}
+          <p class="mt-1 text-xs text-slate-400">{{ o.created_at|date:"d.m.Y H:i" }}</p>
+        </div>
+        <form method="post" action="{% url 'shop:toggle_order' o.pk %}">{% csrf_token %}
+          <button class="shrink-0 rounded-xl px-3 py-2 text-sm font-bold {% if o.is_completed %}bg-slate-200{% else %}bg-emerald-600 text-white{% endif %}">
+            {% if o.is_completed %}დაბრუნება{% else %}შესრულებულია ✓{% endif %}</button>
+        </form>
+      </div>
+    </article>
+    {% empty %}
+    <p class="rounded-2xl bg-white p-8 text-center text-slate-500 ring-1 ring-slate-200">ჯერ შეკვეთები არ არის.</p>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="space-y-3">
+    {% for p in products %}
+    <article class="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-slate-200">
+      <img src="{{ p.main_image.url }}" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover">
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-bold">{{ p.title }}</p>
+        <p class="text-sm text-slate-500">{{ p.price|floatformat:"-2" }} ₾ · {{ p.get_category_display }}{% if not p.is_active %} · <span class="text-red-600">დამალული</span>{% endif %}</p>
+      </div>
+      <a href="{% url 'shop:edit' p.pk %}" class="rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium">რედ.</a>
+      <form method="post" action="{% url 'shop:delete' p.pk %}" onsubmit="return confirm('წავშალოთ „{{ p.title|escapejs }}“?')">{% csrf_token %}
+        <button class="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">წაშლა</button></form>
+    </article>
+    {% empty %}
+    <p class="rounded-2xl bg-white p-8 text-center text-slate-500 ring-1 ring-slate-200">მოდელი არ არის. <a class="text-layer underline" href="{% url 'shop:upload' %}">დაამატე პირველი</a>.</p>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}GSPrint — 3D ბეჭდვა{% endblock %}</title>
+  <meta name="description" content="GSPrint — 3D დაბეჭდილი დეკორი, ფიგურები და პრაქტიკული ნივთები. შეუკვეთე ონლაინ.">
+  <link rel="icon" type="image/png" href="{% static 'favicon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['"Noto Sans Georgian"', 'system-ui', 'sans-serif'] },
+      colors: { ink: '#14213D', paper: '#F4F6F8', layer: '#FF5A1F' } } } }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .layers { background: repeating-linear-gradient(180deg, #FF5A1F 0 3px, transparent 3px 7px); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-30 bg-ink text-white shadow-md">
+  <div class="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
+    <a href="{% url 'shop:index' %}" class="flex items-center gap-2 shrink-0" aria-label="GSPrint">
+      <img src="{% static 'logo.png' %}" alt="" class="h-11 w-11 object-contain">
+      <span class="text-xl font-extrabold tracking-tight">GS<span class="text-layer">Print</span></span>
+    </a>
+    {% block search %}
+    <form action="{% url 'shop:index' %}" method="get" class="flex-1 max-w-md ml-auto">
+      {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
+      <input type="search" name="q" value="{{ q|default:'' }}" placeholder="მოძებნე მოდელი…"
+             class="w-full rounded-full bg-white/10 placeholder-white/60 px-4 py-2 text-sm outline-none focus:bg-white focus:text-ink focus:placeholder-slate-400">
+    </form>
+    {% endblock %}
+    {% if user.is_superuser %}
+      <a href="{% url 'shop:dashboard' %}" class="shrink-0 rounded-full bg-layer px-3 py-2 text-sm font-bold">მართვა</a>
+    {% endif %}
+  </div>
+  {% block subheader %}{% endblock %}
+  <div class="layers h-1.5 opacity-90"></div>
+</header>
+
+{% if messages %}
+<div class="mx-auto w-full max-w-6xl px-4 pt-4">
+  {% for m in messages %}
+    <div class="mb-2 rounded-xl px-4 py-3 text-sm font-medium {% if m.tags == 'error' %}bg-red-100 text-red-800{% else %}bg-emerald-100 text-emerald-800{% endif %}" role="status">{{ m }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<main class="flex-1 mx-auto w-full max-w-6xl px-4 py-6">{% block content %}{% endblock %}</main>
+
+<footer class="bg-ink text-white/70 text-sm">
+  <div class="mx-auto max-w-6xl px-4 py-6 flex flex-wrap items-center justify-between gap-3">
+    <span>© {% now "Y" %} GSPrint · 3D ბეჭდვა საქართველოში</span>
+    <span class="flex gap-4">
+      <a class="hover:text-white" href="https://wa.me/{{ WHATSAPP_NUMBER }}">WhatsApp</a>
+      <a class="hover:text-white" href="https://instagram.com/{{ INSTAGRAM_USERNAME }}">Instagram</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

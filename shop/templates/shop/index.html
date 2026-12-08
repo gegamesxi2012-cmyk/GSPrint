@@ -1,0 +1,44 @@
+{% extends "shop/base.html" %}
+{% block subheader %}
+<nav class="border-t border-white/10" aria-label="კატეგორიები">
+  <div class="mx-auto max-w-6xl px-4 py-2 flex gap-2 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+    <a href="{% url 'shop:index' %}{% if q %}?q={{ q|urlencode }}{% endif %}"
+       class="rounded-full px-4 py-1.5 text-sm font-medium {% if not cat %}bg-layer text-white{% else %}bg-white/10 hover:bg-white/20{% endif %}">ყველა</a>
+    {% for value, label in categories %}
+    <a href="?cat={{ value }}{% if q %}&q={{ q|urlencode }}{% endif %}"
+       class="rounded-full px-4 py-1.5 text-sm font-medium {% if cat == value %}bg-layer text-white{% else %}bg-white/10 hover:bg-white/20{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<section class="mb-8">
+  <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">დაბეჭდე იდეა, <br class="sm:hidden">შრე-შრე.</h1>
+  <p class="mt-2 max-w-xl text-slate-600">მზა მოდელები და ინდივიდუალური შეკვეთები — აირჩიე ფერი, ჩვენ დავბეჭდავთ.</p>
+</section>
+
+{% if products %}
+<div class="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+  {% for p in products %}
+  <a href="{{ p.get_absolute_url }}" class="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 hover:ring-layer transition">
+    <div class="aspect-square overflow-hidden bg-slate-100">
+      <img src="{{ p.main_image.url }}" alt="{{ p.title }}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <div class="flex flex-1 flex-col gap-2 p-3">
+      <h2 class="font-bold leading-snug line-clamp-2">{{ p.title }}</h2>
+      {% if p.colors %}
+      <span class="w-fit max-w-full truncate rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600">{{ p.colors|length }} ფერი: {{ p.available_colors }}</span>
+      {% endif %}
+      <p class="mt-auto text-lg font-extrabold text-layer">{{ p.price|floatformat:"-2" }} ₾</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="rounded-2xl bg-white p-10 text-center ring-1 ring-slate-200">
+  <p class="font-bold">ამ ფილტრით მოდელი ვერ მოიძებნა</p>
+  <p class="mt-1 text-sm text-slate-600">სცადეთ სხვა სიტყვა ან <a class="text-layer underline" href="{% url 'shop:index' %}">ყველა მოდელის</a> ნახვა. გინდათ რამე განსაკუთრებული? აირჩიეთ „შეკვეთით“.</p>
+</div>
+{% endif %}
+{% endblock %}
