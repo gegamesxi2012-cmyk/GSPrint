@@ -41,11 +41,10 @@
 
     {% if product.description %}<p class="mt-5 whitespace-pre-line leading-relaxed text-slate-700">{{ product.description }}</p>{% endif %}
 
-    <a href="#order" onclick="document.getElementById('order').open=true"
-       class="mt-6 block rounded-2xl bg-layer py-4 text-center text-lg font-extrabold text-white shadow-lg shadow-orange-300/50 active:scale-[.99]">შეკვეთა</a>
+  
 
     <details id="order" class="mt-4 rounded-2xl bg-white ring-1 ring-slate-200" {% if form.errors or messages %}open{% endif %}>
-      <summary class="cursor-pointer select-none px-4 py-3 font-bold">სწრაფი შეკვეთის ფორმა</summary>
+      
       <form method="post" class="space-y-3 px-4 pb-4">
         {% csrf_token %}
         {% for f in form %}
@@ -60,8 +59,8 @@
     </details>
 
     <div class="mt-4 grid grid-cols-2 gap-3">
-      <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="rounded-xl bg-emerald-600 py-3 text-center font-bold text-white">WhatsApp</a>
-      <a href="{{ instagram_url }}" target="_blank" rel="noopener" class="rounded-xl bg-gradient-to-r from-fuchsia-600 to-orange-500 py-3 text-center font-bold text-white">Instagram DM</a>
+      <a href="{{ https://wa.me/995593245888 }}" target="_blank" rel="noopener" class="rounded-xl bg-emerald-600 py-3 text-center font-bold text-white">WhatsApp</a>
+      <a href="{{https://www.facebook.com/profile.php?id=61597313314784}}" target="_blank" rel="noopener" class="rounded-xl bg-blue-600 py-3 text-center font-bold text-white">facebook</a>
     </div>
   </div>
 </div>
